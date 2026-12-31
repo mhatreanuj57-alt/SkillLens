@@ -14,3 +14,8 @@ def test_avoid_extra_credit_for_repeated_mentions():
 def test_retain_the_original_resume_wording():
     result = match("Built on AWS", "Amazon Web Services")
     assert result["matched"][0]["resume_evidence"] == "Built on AWS"
+
+
+def test_keep_missing_evidence_on_the_job_side():
+    result = match("", "Must know React")
+    assert result["missing"] == [{"skill": "React", "job_evidence": "Must know React"}]
