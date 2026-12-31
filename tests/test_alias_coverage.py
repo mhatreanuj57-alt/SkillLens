@@ -9,3 +9,8 @@ def test_collapse_cloud_provider_aliases():
 def test_avoid_matching_java_inside_javascript():
     result = match("JavaScript", "Java")
     assert result["score"] == 0
+
+
+def test_recognize_punctuation_after_kubernetes_shorthand():
+    result = match("Ops (K8s).", "Kubernetes")
+    assert result["matched_count"] == 1
