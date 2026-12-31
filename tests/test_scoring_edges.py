@@ -19,3 +19,8 @@ def test_retain_the_original_resume_wording():
 def test_keep_missing_evidence_on_the_job_side():
     result = match("", "Must know React")
     assert result["missing"] == [{"skill": "React", "job_evidence": "Must know React"}]
+
+
+def test_ignore_unrequested_experience_in_scoring():
+    result = match("Docker Excel SQL Python", "Python")
+    assert result["matched_count"] == result["requested_count"] == 1
