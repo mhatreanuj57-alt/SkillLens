@@ -19,3 +19,8 @@ def test_recognize_punctuation_after_kubernetes_shorthand():
 def test_treat_postgres_aliases_as_one_requirement():
     result = match("PostgreSQL", "Postgres or PostgreSQL")
     assert result["requested_count"] == result["matched_count"] == 1
+
+
+def test_avoid_git_matches_inside_github():
+    result = match("GitHub", "Git")
+    assert result["missing"][0]["skill"] == "Git"
