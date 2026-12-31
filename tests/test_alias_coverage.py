@@ -14,3 +14,8 @@ def test_avoid_matching_java_inside_javascript():
 def test_recognize_punctuation_after_kubernetes_shorthand():
     result = match("Ops (K8s).", "Kubernetes")
     assert result["matched_count"] == 1
+
+
+def test_treat_postgres_aliases_as_one_requirement():
+    result = match("PostgreSQL", "Postgres or PostgreSQL")
+    assert result["requested_count"] == result["matched_count"] == 1
